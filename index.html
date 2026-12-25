@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StoriaSneakers: la storia, i nomi precedenti e i dettagli delle sneakers più famose. Schede per modello, schede per marchio, linea del tempo e quiz.">
+  <meta name="theme-color" content="#f4efe6">
+  <title>StoriaSneakers — La storia e i nomi delle sneakers famose</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1a17'/%3E%3Cpath d='M4 22c0-3 2-5 5-7l7-4 4 4 6 2c2 1 3 2 3 4v1H4z' fill='%23f4efe6'/%3E%3Cpath d='M4 22h25v2H4z' fill='%23e8552f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="StoriaSneakers, torna su">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#1b1a17"/><path d="M4 22c0-3 2-5 5-7l7-4 4 4 6 2c2 1 3 2 3 4v1H4z" fill="#f4efe6"/><path d="M4 22h25v2H4z" fill="#e8552f"/></svg>
+        </span>
+        <span class="brand-text">Storia<strong>Sneakers</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Sezioni">
+        <a href="#sneakers">Sneakers</a>
+        <a href="#timeline">Linea del tempo</a>
+        <a href="#marchi">Marchi</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Archivio di scarpe con una storia</p>
+        <h1>Ogni sneaker ha&nbsp;<em>due nomi</em>.<br>E una storia.</h1>
+        <p class="hero-lead">La Stan Smith prima era Haillet. La Air Max 90 prima era Air Max III. La Old Skool prima era Style 36. Qui trovi <strong id="hero-count">20 sneakers</strong>, <strong id="brand-count">10 marchi</strong>, i nomi che sono cambiati e i dettagli che rendono ogni modello riconoscibile.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sneakers">Esplora le sneakers</a>
+          <a class="btn btn-ghost" href="#quiz">Mettiti alla prova</a>
+        </div>
+        <div class="hero-facts" aria-label="Numeri dell'archivio">
+          <div><strong id="fact-years">1935–2006</strong><span>anni raccontati</span></div>
+          <div><strong id="fact-renamed">0</strong><span>modelli con nome cambiato</span></div>
+          <div><strong id="fact-brands">10</strong><span>marchi</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 160" class="hero-shoe"><use href="#shoe-hero"/></svg>
+      </div>
+    </section>
+
+    <section class="section" id="sneakers" aria-labelledby="sneakers-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Le schede</p>
+            <h2 id="sneakers-title">Sneakers famose</h2>
+          </div>
+          <p class="section-note">Tocca una scheda per leggere storia, nomi e dettagli.</p>
+        </div>
+
+        <div class="controls" role="search">
+          <div class="search-box">
+            <label class="sr-only" for="search">Cerca per nome o marchio</label>
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Cerca: Stan Smith, Nike, Superstar…" autocomplete="off" spellcheck="false">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Cancella ricerca" hidden>×</button>
+          </div>
+          <div class="filter-row">
+            <div class="filter-group">
+              <label for="filter-brand">Marchio</label>
+              <select id="filter-brand"><option value="">Tutti i marchi</option></select>
+            </div>
+            <div class="filter-group">
+              <label for="filter-decade">Decennio</label>
+              <select id="filter-decade"><option value="">Tutti i decenni</option></select>
+            </div>
+            <button id="reset-filters" class="btn btn-small btn-ghost" type="button">Azzera filtri</button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <p id="results-count" aria-live="polite"></p>
+          <div class="view-toggle" role="group" aria-label="Vista delle schede">
+            <button type="button" class="view-btn is-active" data-expand="all" id="expand-all">Apri tutte</button>
+            <button type="button" class="view-btn" data-expand="none" id="collapse-all">Chiudi tutte</button>
+          </div>
+        </div>
+
+        <div id="grid" class="card-grid"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-emoji" aria-hidden="true">👟</p>
+          <h3>Nessuna sneaker trovata</h3>
+          <p>Prova con un altro nome o azzera i filtri.</p>
+          <button class="btn btn-primary" type="button" id="empty-reset">Azzera i filtri</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Dal 1935 al 2006</p>
+            <h2 id="timeline-title">Linea del tempo</h2>
+          </div>
+          <p class="section-note">Le sneakers in ordine di anno di nascita. Tocca una voce per aprire la scheda.</p>
+        </div>
+        <ol id="timeline-list" class="timeline"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="marchi" aria-labelledby="brands-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Chi le ha inventate</p>
+            <h2 id="brands-title">I marchi</h2>
+          </div>
+          <p class="section-note">Storia breve, anno di fondazione e modelli presenti nell'archivio.</p>
+        </div>
+        <div id="brand-grid" class="brand-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap quiz-wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">5 domande a caso</p>
+            <h2 id="quiz-title">Indovina l'anno</h2>
+          </div>
+          <p class="section-note">Per ogni sneaker scegli l'anno di nascita. Puoi riprovare quanto vuoi.</p>
+        </div>
+
+        <div class="quiz-card" id="quiz-card">
+          <div class="quiz-top">
+            <span class="quiz-progress" id="quiz-progress">Domanda 1 di 5</span>
+            <span class="quiz-score" id="quiz-score">Punti: 0</span>
+          </div>
+          <div class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill"></span></div>
+
+          <div id="quiz-body">
+            <div id="quiz-illustration" class="quiz-illustration" aria-hidden="true"></div>
+            <p class="quiz-brand" id="quiz-brand"></p>
+            <h3 class="quiz-question" id="quiz-question"></h3>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="quiz-next" hidden>Prossima domanda</button>
+            </div>
+          </div>
+
+          <div id="quiz-result" class="quiz-result" hidden>
+            <p class="quiz-result-emoji" id="quiz-result-emoji" aria-hidden="true">🏆</p>
+            <h3 id="quiz-result-title">Quiz finito!</h3>
+            <p id="quiz-result-text"></p>
+            <ul id="quiz-recap" class="quiz-recap"></ul>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="quiz-restart">Gioca di nuovo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="footer-brand">Storia<strong>Sneakers</strong></p>
+        <p>Archivio amatoriale di sneakers e marchi. Illustrazioni disegnate in SVG, nessuna foto e nessun font esterno.</p>
+      </div>
+      <p class="footer-note">Fatto per Matthias Dantone · Trento<br>Nessun account, nessun dato salvato.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
