@@ -166,7 +166,7 @@
       color: "#c7352b",
       fg: "#fff8ef",
       tagline: "Be Like Mike.",
-      history: "Nel 1984 Nike firma un contratto con il rookie Michael Jordan e nel 1985 lancia la linea Air Jordan. La Air Jordan 1, con il logo Wings, apre un mondo nuovo: la scarpa di un giocatore diventa un marchio di moda. Dal 1997 Jordan è un brand autonomo dentro Nike e da allora possiede anche il proprio squadrone di scarpe, abbigliamento e collaborazioni.",
+      history: "Nel 1984 Nike firma un contratto con il rookie Michael Jordan e nel 1985 lancia la linea Air Jordan. La Air Jordan 1, con il logo Wings, apre un mondo nuovo: la scarpa di un giocatore diventa un marchio di moda. Dal 1997 Jordan è un brand autonomo dentro Nike, con una propria linea di scarpe, abbigliamento e collaborazioni.",
       models: ["Air Jordan 1"]
     },
     {
